@@ -799,11 +799,24 @@ header.solid { background:rgba(255,255,255,0.82); }
 }
 .founder-book:hover { box-shadow:0 12px 36px rgba(13,31,60,0.09); transform:translateY(-2px); }
 .founder-book-cover {
-    flex:0 0 84px; aspect-ratio:3/4; border-radius:8px; overflow:hidden;
-    background:var(--paper); border:1px solid var(--border);
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-display); font-weight:700; color:var(--navy);
+    flex: 0 0 120px;
+    width: 120px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #080808;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.founder-book-cover img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.founder-book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 .founder-book-info h4 { font-family:var(--font-display); font-size:1.15rem; font-weight:700; color:var(--ink); letter-spacing:-0.02em; margin:0.2rem 0 0.4rem; }
 .founder-book-info p { font-size:0.82rem; line-height:1.7; color:var(--muted); }
