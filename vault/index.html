@@ -2,246 +2,505 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>VerseCity Technology | Parent company of Verse Hub, Verse Lab and Verse Studio</title>
+ 
+    <meta name="description"
+          content="VerseCity Technology is the parent company behind Verse Hub, Verse Lab and Verse Studio — independent companies, each with one clear focus.">
+ 
+    <meta name="keywords"
+          content="VerseCity, VerseCity Technology, Verse Hub, Verse Studio, Verse Lab, Promo Coupon, Recharge Voucher, Secure Deals, Exam Study Group, My Conversation Cards">
+ 
+    <meta name="author" content="VerseCity Technology">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#111827">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="VerseCity Verse Vault — A complete archive of discontinued and shelved projects by VerseCity Technology.">
-    <title>Verse Vault — VerseCity Technology</title>
+ 
+    <link rel="canonical" href="https://verse-city-tech.vercel.app/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+ 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VerseCity Technology">
+    <meta property="og:title" content="VerseCity Technology | Parent company of the Verse family">
+    <meta property="og:description"
+          content="VerseCity Technology is the parent company behind Verse Hub, Verse Lab and Verse Studio — independent companies, each with one clear focus.">
+    <meta property="og:url" content="https://verse-city-tech.vercel.app/">
+    <meta property="og:image" content="https://verse-city-tech.vercel.app/images/social-preview.jpg">
+ 
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VerseCity Technology | Parent company of the Verse family">
+    <meta name="twitter:description" content="VerseCity Technology is the parent company behind Verse Hub, Verse Lab and Verse Studio — independent companies, each with one clear focus.">
+    <meta name="twitter:image" content="https://verse-city-tech.vercel.app/images/social-preview.jpg">
+ 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="vault.css">
+    <link rel="stylesheet" href="styles.css">
+ 
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "VerseCity Technology",
+      "url": "https://verse-city-tech.vercel.app/",
+      "logo": "https://verse-city-tech.vercel.app/images/versecity_logo.png",
+      "description": "Parent company of the Verse family through intelligent software across education, geological exploration, artificial intelligence, digital rewards and digital innovation.",
+      "subOrganization": [
+        {"@type": "Organization", "name": "Verse Hub"},
+        {"@type": "Organization", "name": "Verse Studio"},
+        {"@type": "Organization", "name": "Verse Lab"},
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Mukhtar Ahmed"
+      },
+      "email": "mailto:abuhamamah70@gmail.com"
+    }
+    </script>
+ 
+    <style>
+        /* GoldCity venture button */
+        .goldcity-venture {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            padding: 0.6rem 1.3rem;
+            border: 1.5px solid rgba(184,150,46,0.35);
+            background: rgba(184,150,46,0.06);
+            color: #8A6E1A;
+            border-radius: 4px;
+            font-size: 0.8rem; font-weight: 600;
+            text-decoration: none; letter-spacing: 0.3px;
+            transition: border-color 0.25s, background 0.25s, color 0.25s;
+            font-family: var(--font-body);
+        }
+        .goldcity-venture:hover {
+            border-color: rgba(184,150,46,0.7);
+            background: rgba(184,150,46,0.12);
+            color: #6B5214;
+        }
+        .goldcity-venture .gc-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #B8962E; opacity: 0.8; flex-shrink: 0;
+        }
+        .goldcity-venture .gc-label-mono {
+            font-family: var(--font-mono);
+            font-size: 0.62rem; letter-spacing: 1.5px;
+            text-transform: uppercase; opacity: 0.6;
+            margin-left: 0.2rem;
+        }
+ 
+        /* ── Verse Labs card tags (category / audience) ── */
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.4rem;
+        }
+    </style>
 </head>
 <body>
+ 
 
-<!-- ── HEADER ── -->
-<header class="site-header">
-    <div class="site-header-inner">
-        <div class="header-left">
-            <a href="index.html" class="back-link">
-                <span class="back-arrow"><i class="fas fa-arrow-left"></i></span>
-                <span class="back-text">Back to VerseCity</span>
-            </a>
-        </div>
-        <div class="header-center">
-            <span class="header-title">Verse Vault</span>
-        </div>
-        <div class="header-right">
-            <span class="header-tag">Archive</span>
-        </div>
-    </div>
+<!-- ── NAVIGATION ── -->
+<header id="header">
+    <nav>
+        <a href="#home" class="logo-wrap">
+            <img src="images/versecity_logo.png" alt="VerseCity Technology" class="logo-img"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="logo-mark logo-mark-fallback" style="display:none;">V</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#hub">Verse Hub</a></li>
+            <li><a href="#studio">Verse Studio</a></li>
+            <li><a href="#labs">Verse Lab</a></li>
+            <li><a href="https://verse-city-tech.vercel.app/vault/index.html" target="_blank" rel="noopener">Archive</a></li>
+            <li><a href="#founder">Founder</a></li>
+        </ul>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+    </nav>
 </header>
 
-<!-- ── VAULT HERO ── -->
-<div class="vault-hero">
-    <div class="vault-hero-inner">
-        <div>
-            <div class="vault-eyebrow">VerseCity Technology</div>
-            <h1 class="vault-title">Verse<br><em>Vault</em></h1>
-            <p class="vault-sub">// A complete archive of shelved, discontinued, and superseded projects</p>
+<div class="mobile-nav" id="mobileNav">
+    <a href="#hub" onclick="closeMenu()">Verse Hub</a>
+    <a href="#studio" onclick="closeMenu()">Verse Studio</a>
+    <a href="#labs" onclick="closeMenu()">Verse Lab</a>
+    <a href="https://verse-city-tech.vercel.app/vault/index.html" target="_blank" rel="noopener" onclick="closeMenu()">Archive</a>
+    <a href="#founder" onclick="closeMenu()">Founder</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <div class="hero-left">
+            <div class="hero-tag">Parent Company</div>
+            <h1>Verse<em>City</em><br>Technology</h1>
+            <p class="hero-desc">
+                VerseCity Technology is the parent company of Verse Hub, Verse Lab and Verse Studio.
+            </p>
+            <div class="hero-ctas">
+                <a href="#hub" class="btn-navy"><i class="fas fa-layer-group"></i> Our companies</a>
+                <a href="#contact" class="btn-ghost"><i class="fas fa-envelope"></i> Get in touch</a>
+            </div>
         </div>
-        <div class="vault-stats">
-            <div class="vstat">
-                <div class="vstat-num" id="stat-total">0</div>
-                <div class="vstat-label">Total</div>
+
+        <div class="hero-card">
+            <div class="hero-card-header">
+                <span class="hero-card-title">versecity / companies</span>
+                <div class="hero-card-dots">
+                    <div class="h-dot a"></div>
+                    <div class="h-dot b"></div>
+                    <div class="h-dot c"></div>
+                </div>
             </div>
-            <div class="vstat">
-                <div class="vstat-num" id="stat-disc">0</div>
-                <div class="vstat-label">Discontinued</div>
+            <div class="district-row">
+                <div class="d-badge navy">HUB</div>
+                <div>
+                    <div class="d-label">Verse Hub</div>
+                    <div class="d-sub">Promotions, rewards &amp; airtime</div>
+                </div>
             </div>
-            <div class="vstat">
-                <div class="vstat-num" id="stat-arch">0</div>
-                <div class="vstat-label">Archived</div>
+            <div class="district-row">
+                <div class="d-badge violet">STU</div>
+                <div>
+                    <div class="d-label">Verse Studio</div>
+                    <div class="d-sub">Social &amp; entertainment apps</div>
+                </div>
             </div>
+            <div class="district-row">
+                <div class="d-badge teal">LAB</div>
+                <div>
+                    <div class="d-label">Verse Lab</div>
+                    <div class="d-sub">Experimental &amp; Patnership Products</div>
+                </div>
+            </div>
+            
         </div>
+    </div>
+</section>
+
+<div class="strip">
+    <div class="strip-track">
+        <span class="strip-item"><span class="s-dot"></span>Verse Hub</span>
+        <span class="strip-item"><span class="s-dot"></span>Verse Studio</span>
+        <span class="strip-item"><span class="s-dot"></span>Verse Lab</span>
+        <span class="strip-item"><span class="s-dot"></span>Parent company: VerseCity Technology</span>
+        <span class="strip-item"><span class="s-dot"></span>Verse Hub</span>
+        <span class="strip-item"><span class="s-dot"></span>Verse Studio</span>
+        <span class="strip-item"><span class="s-dot"></span>Verse Lab</span>
+        <span class="strip-item"><span class="s-dot"></span>Parent company: VerseCity Technology</span>
     </div>
 </div>
 
-<!-- ── FILTERS ── -->
-<div class="filters-bar">
-    <div class="filters-inner">
-        <span class="filters-label">Filter:</span>
-        <button class="fbtn on" data-f="all">All</button>
-        <button class="fbtn" data-f="discontinued">Discontinued</button>
-        <button class="fbtn" data-f="archived">Archived</button>
-        <button class="fbtn" data-f="superseded">Superseded</button>
-        <button class="fbtn" data-f="prototype">Prototype</button>
+<!-- ── VERSE HUB ── -->
+<section class="section-wrap" id="hub">
+    <div class="section-inner">
+        <div class="district-header reveal">
+            <div>
+                <div class="section-eyebrow">A VerseCity company · Rewards &amp; airtime</div>
+                <h2 class="section-h2">Verse <em>Hub</em></h2>
+                <p class="section-lead">Promotions, rewards and airtime for everyday Nigerians and the brands that serve them.</p>
+            </div>
+        </div>
+        <div class="hub-grid reveal">
+            <div class="hub-card">
+                <div class="hub-logo">
+                    <img src="images/gift_verse_logo.jpg" alt="Promo Coupon"
+                     onerror="this.parentElement.innerHTML='PC'">
+                </div>
+                <h3>Promo Coupon</h3>
+                <p>A consumer rewards platform where users redeem promo tickets from participating brands to earn Cash Points, which can be accumulated and exchanged for airtime, cash, and other rewards.</p>
+                <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.giftverse" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store · Customers
+                    </a>
+                </div>
+            </div>
+            <div class="hub-card">
+                <div class="hub-logo">
+                    <img src="images/gift_verse_business_logo.jpg" alt="Promo Coupon Business"
+                     onerror="this.parentElement.innerHTML='PB'">
+                </div>
+                <h3>Promo Coupon Business</h3>
+                <p>The business side of Promo Coupon. Brands and businesses use it to run promo tickets and reach customers through the Promo Coupon rewards platform.</p>
+                <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.giftversebusiness" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store · Business
+                    </a>
+                </div>
+            </div>
+            <div class="hub-card">
+                <div class="hub-logo">
+                    <img src="images/recharge_ng.jpg" alt="Recharge Voucher"
+                     onerror="this.parentElement.innerHTML='RV'">
+                </div>
+                <h3>Recharge Voucher</h3>
+                <p>Simplified airtime voucher purchases for Nigerians. Instantly buy recharge pins for MTN, Airtel, 9Mobile, and Glo through a fast, secure platform. No stress — top up in seconds from anywhere.</p>
+                <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.mtnairtelrechargecards" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── VERSE STUDIO ── -->
+<section class="section-wrap alt" id="studio">
+    <div class="section-inner">
+        <div class="district-header reveal">
+            <div>
+                <div class="section-eyebrow">A VerseCity company · Social &amp; entertainment</div>
+                <h2 class="section-h2">Verse <em>Studio</em></h2>
+                <p class="section-lead">Social and entertainment apps designed to bring people together.</p>
+            </div>
+        </div>
+        <div class="app-grid two reveal">
+            <div class="app-card">
+                <div class="hub-logo">
+                    <img src="images/spark_conversation_card.jpg" alt="Spark Conversation Cards"
+                     onerror="this.parentElement.innerHTML='SC'">
+                </div>
+                <h4>My Conversation Cards</h4>
+                <p>A digital card deck designed to spark meaningful conversations — for friends, couples, or teams looking to connect beyond the surface.</p>
+                <div class="card-tags">
+                    <span class="app-tag navy">Social &amp; Connection</span>
+                    <span class="app-tag gold">Worldwide</span>
+                </div>
+                <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.conversationcard&hl=en" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store
+                    </a>
+                </div>
+            </div>
+            <div class="app-card">
+               <div class="hub-logo">
+                    <img src="images/life_quest.jpg" alt="Spark Conversation Cards"
+                     onerror="this.parentElement.innerHTML='SC'">
+                </div>
+                <h4>Side Quests</h4>
+                <p>A gamified real-life adventure platform built around the idea that life is a journey of quests.Discover real-world quests, complete challenges, explore adventures and earn XP!</p>
+                <div class="card-tags">
+                    <span class="app-tag navy">Social &amp; Play</span>
+                    <span class="app-tag gold">Worldwide</span>
+                </div>
+                 <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.lifequests&hl=en" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── VERSE LAB ── -->
+<section class="section-wrap" id="labs">
+    <div class="section-inner">
+        <div class="district-header reveal">
+            <div>
+                <div class="section-eyebrow">A VerseCity company · Learning &amp; trust</div>
+                <h2 class="section-h2">Verse <em>Lab</em></h2>
+                <p class="section-lead">Experimental &amp; Partnership Products across niche.</p>
+            </div>
+        </div>
+        <div class="app-grid two reveal">
+            <div class="app-card">
+                <div class="hub-logo">
+                    <img src="images/exam_study_group.jpg" alt="Mock Study Group"
+                     onerror="this.parentElement.innerHTML='MS'">
+                </div>
+              
+                <h4>Exam Study Group</h4>
+                <p>Prepare together, succeed together. Join study communities, access learning resources, and practice past questions for JAMB, WAEC, NECO, and more.</p>
+
+                <div class="card-tags">
+                    <span class="app-tag navy">Exam Prep &amp; Education</span>
+                    <span class="app-tag gold">Nigeria</span>
+                </div>
+                <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.mockexamsverse&hl=en" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store
+                    </a>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="hub-logo">
+                    <img src="images/secure_deals.png" alt="Secure Deals"
+                     onerror="this.parentElement.innerHTML='SD'">
+                </div>
+                <h4>Secure Deals</h4>
+                <p>An escrow-based transaction platform that helps buyers and sellers complete deals safely. Buyers pay through the platform, while the money is secured until the seller delivers the goods or services and the buyer confirms receipt.</p>
+                <div class="card-tags">
+                    <span class="app-tag navy">Escrow &amp; Payments</span>
+                    <span class="app-tag gold">Buyers &amp; Sellers</span>
+                </div>
+                <div class="hub-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.versecitytech.versestore" target="_blank" rel="noopener" class="h-btn fill">
+                        <i class="fab fa-google-play"></i> Play Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ── STRIP ── -->
+<div class="strip">
+    <div class="strip-track">
+        <span class="strip-item"><span class="s-dot"></span>Promo Coupon</span>
+        <span class="strip-item"><span class="s-dot"></span>Promo Coupon Business</span>
+        <span class="strip-item"><span class="s-dot"></span>Recharge Voucher</span>
+        <span class="strip-item"><span class="s-dot"></span>My Conversation Cards</span>
+        <span class="strip-item"><span class="s-dot"></span>Side Quests</span>
+        <span class="strip-item"><span class="s-dot"></span>Exam Study Group</span>
+        <span class="strip-item"><span class="s-dot"></span>Secure Deals</span>
+        <span class="strip-item"><span class="s-dot"></span>Journal Of A CEO</span>
+        <span class="strip-item"><span class="s-dot"></span>Promo Coupon</span>
+        <span class="strip-item"><span class="s-dot"></span>Promo Coupon Business</span>
+        <span class="strip-item"><span class="s-dot"></span>Recharge Voucher</span>
+        <span class="strip-item"><span class="s-dot"></span>My Conversation Cards</span>
+        <span class="strip-item"><span class="s-dot"></span>Side Quests</span>
+        <span class="strip-item"><span class="s-dot"></span>Exam Study Group</span>
+        <span class="strip-item"><span class="s-dot"></span>Secure Deals</span>
+        <span class="strip-item"><span class="s-dot"></span>Journal Of A CEO</span>
     </div>
 </div>
 
-<!-- ── MAIN ── -->
-<main class="vault-main">
-
-    <!-- Discontinued -->
-    <div class="vsection" id="sec-disc">
-        <div class="vsection-head">
-            <div class="vsection-title-wrap">
-                <div class="vsection-icon disc"><i class="fas fa-ban"></i></div>
-                <span class="vsection-title">Discontinued</span>
+<!-- ── FOUNDER ── -->
+<section class="section-wrap" id="founder">
+    <div class="section-inner">
+        <div class="founder-grid">
+            <div class="founder-sticky reveal">
+                <div class="founder-img">
+                    <img src="images/ceo_1.jpg" alt="Mukhtar Ahmed (Ajibola)"
+                         onerror="this.parentElement.innerHTML='<div class=\'founder-img-fallback\'>MA</div>'">
+                </div>
+                <div class="founder-socials">
+                    <a href="https://www.linkedin.com/in/ahmed-mukhtar-7245851b5/" target="_blank" rel="noopener" class="s-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/KoredeAhmed1" target="_blank" rel="noopener" class="s-btn" title="X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/itzlonelyalphamk/" target="_blank" rel="noopener" class="s-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@choosenalphamk" target="_blank" rel="noopener" class="s-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
             </div>
-            <span class="vsection-count" id="count-disc">0 projects</span>
-        </div>
-        <div class="cards-grid" id="grid-disc"></div>
-    </div>
 
-    <!-- Archived / Deleted -->
-    <div class="vsection" id="sec-arch">
-        <div class="vsection-head">
-            <div class="vsection-title-wrap">
-                <div class="vsection-icon arch"><i class="fas fa-box-archive"></i></div>
-                <span class="vsection-title">Archived</span>
+            <div class="reveal">
+                <div class="section-eyebrow">The Founder</div>
+                <h2 class="section-h2" style="margin-bottom:0.4rem;">Mukhtar Ahmed<br><em>(Ajibola)</em></h2>
+                <div class="founder-role">Founder & CEO · VerseCity</div>
+
+       
+                 <p class="founder-bio">
+    I am a Software Engineer and Mining & Mineral Engineer with experience in technology, entrepreneurship, and project development, bridging technical expertise with strategic thinking.
+                </p>
+                 <p class="founder-bio">
+    As the founder of VerseCity Technology, I build digital products, lead development initiatives, and turn ideas into practical, scalable solutions.
+                </p>
+
+                <div class="founder-quote">
+                    <p>"We don't just build software — we combine knowledge and wisdom to make an impact"</p>
+                </div>
+
+                <a href="https://choosenalpha.substack.com/" target="_blank" rel="noopener" class="founder-book">
+                    <div class="founder-book-cover">
+                        <img src="images/journal_of_a_ceo.jpg" alt="Journal of a CEO"
+                             onerror="this.parentElement.innerHTML='JC'">
+                    </div>
+                    <div class="founder-book-info">
+                        <div class="book-label">Non-Fiction · By the Founder</div>
+                        <h4>Journal of a CEO</h4>
+                        <p>A founder's journal capturing the lessons, insights, challenges, and discoveries that have shaped my startup journey.</p>
+                    </div>
+                </a>
+
+                <!-- ── Founder CTA row ── -->
+                <div style="margin-top:2rem; display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center;">
+              <a href="founder/index.html" class="btn-navy">
+                          <i class="fas fa-user-circle"></i> Portfolio
+                     </a>
+                    <span class="h-btn line" style="cursor:default;opacity:0.6;font-size:0.78rem;">
+                        <i class="fas fa-clock"></i> My Team
+                    </span>
+
+            
+                </div>
             </div>
-            <span class="vsection-count" id="count-arch">0 projects</span>
         </div>
-        <div class="cards-grid" id="grid-arch"></div>
     </div>
+</section>
 
-</main>
+<!-- ── FOOTER ── -->
+<footer id="contact">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="f-brand">
+                <span class="f-brand-name">VerseCity Technology</span>
+                <p>Parent company of Verse Hub, Verse Lab and Verse Studio  </p>
+            </div>
+            <div class="f-col">
+                <h4>Companies</h4>
+                <a href="#hub">Verse Hub</a>
+                <a href="#studio">Verse Studio</a>
+                <a href="#labs">Verse Lab</a>
+            </div>
+            <div class="f-col">
+                <h4>More</h4>
+                <a href="https://verse-city-tech.vercel.app/vault/index.html" target="_blank" rel="noopener">Verse Archive</a>
+                <a href="#founder">Founder</a>
+            </div>
+            <div class="f-col">
+                <h4>Legal</h4>
+                <a href="privacy/privacy.html">Privacy Policy</a>
+                <a href="privacy/terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="f-col">
+                <h4>Contact</h4>
+                <a href="mailto:abuhamamah70@gmail.com">abuhamamah70@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 VerseCity Technology. All rights reserved.</span>
+            <span class="footer-motto">combining knowledge and wisdom to make an impact</span>
+        </div>
+    </div>
+</footer>
 
 <script>
-// ── DATA ─────────────────────────────────────────────────────────────────
-// status options: 'discontinued' | 'archived' | 'superseded' | 'prototype'
-
-const PROJECTS = [
-    // ── DISCONTINUED ──
-
-    {
-        id: 'secure-deals',
-        name: 'Secure Deals',
-        logo: 'images/secure_deals.jpg',
-        logoFallback: 'SD',
-        status: 'discontinued',
-        desc: 'An early escrow and secure transaction experiment. Fully removed after a pivot in product strategy.',
-        endDate: 'Jan 2023',
-    },
-
-    {
-        id: 'urgent-2k',
-        name: 'Urgent 2k',
-        logo: 'images/urgent2k.jpg',
-        logoFallback: 'U2',
-        status: 'discontinued',
-        desc: 'An early peer-to-peer micro-lending experiment — connecting people who needed small emergency funds with those willing to lend. Removed following a product strategy change.',
-        endDate: 'Jan 2023',
-    },
-
-    {
-        id: 'qa-events',
-        name: 'Q&A for Events',
-        logo: 'images/qandalogo.jpg',
-        logoFallback: 'QA',
-        status: 'discontinued',
-        desc: 'A live Q&A and audience engagement tool built for events and conferences — letting attendees submit and upvote questions in real time. Removed after a pivot in product direction.',
-        endDate: 'Jan 2023',
-    },
-
-    // ── ARCHIVED ──
-    {
-        id: 'psych-games',
-        name: 'Psychology Games',
-        logo: 'images/psychologygameslogo.jpg',
-        logoFallback: 'PG',
-        status: 'archived',
-        desc: 'An interactive psychology and personality game experiment — exploring cognitive patterns and personality insights through gamified experiences. Discontinued after a strategic product review.',
-        endDate: 'Jan 2023',
-    },
-
-    
-];
-
-// ── RENDER ──────────────────────────────────────────────────────────────
-
-let activeFilter = 'all';
-
-const BADGE_MAP = {
-    discontinued: '<span class="badge discontinued">Discontinued</span>',
-    archived:     '<span class="badge archived">Archived</span>',
-    superseded:   '<span class="badge superseded">Superseded</span>',
-    prototype:    '<span class="badge prototype">Prototype</span>',
-};
-
-
-function renderCard(p) {
-    const logoHtml = p.logo
-        ? `<div class="card-logo"><img src="${p.logo}" alt="${p.name}" onerror="this.parentElement.innerHTML='<span class=\\'card-logo-fallback\\'>${p.logoFallback}</span>'"></div>`
-        : `<div class="card-logo"><span class="card-logo-fallback">${p.logoFallback}</span></div>`;
-
-    const cardType = (p.status === 'discontinued') ? 'disc' : 'arch';
-
-    return `
-    <div class="app-card ${cardType}" data-status="${p.status}">
-        <div class="card-top">
-            ${logoHtml}
-            <div class="card-title-area">
-                <div class="card-name">${p.name}</div>
-                <div class="card-badges">${BADGE_MAP[p.status] || ''}</div>
-            </div>
-        </div>
-        <div class="card-desc">${p.desc}</div>
-        <div class="card-meta">
-            <span class="card-end-date">
-                <i class="fas fa-clock"></i>
-                ${p.endDate ? `Ended: ${p.endDate}` : 'Date unknown'}
-            </span>
-        </div>
-    </div>`;
-}
-
-function render() {
-    const f = activeFilter;
-
-    // Discontinued section: discontinued status
-    let discProjects = PROJECTS.filter(p => p.status === 'discontinued');
-    // Archived section: archived + superseded + prototype
-    let archProjects = PROJECTS.filter(p => ['archived','superseded','prototype'].includes(p.status));
-
-    // Apply filter
-    if (f !== 'all') {
-        discProjects = discProjects.filter(p => p.status === f);
-        archProjects = archProjects.filter(p => p.status === f);
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('solid', window.scrollY > 40);
+    });
+    function toggleMenu() {
+        document.getElementById('mobileNav').classList.toggle('open');
     }
-
-    // Render
-    const discGrid = document.getElementById('grid-disc');
-    const archGrid = document.getElementById('grid-arch');
-
-    discGrid.innerHTML = discProjects.length
-        ? discProjects.map(renderCard).join('')
-        : '<div class="empty-state">No projects match this filter</div>';
-
-    archGrid.innerHTML = archProjects.length
-        ? archProjects.map(renderCard).join('')
-        : '<div class="empty-state">No projects match this filter</div>';
-
-    // Counts
-    document.getElementById('count-disc').textContent = `${discProjects.length} project${discProjects.length !== 1 ? 's' : ''}`;
-    document.getElementById('count-arch').textContent = `${archProjects.length} project${archProjects.length !== 1 ? 's' : ''}`;
-
-    // Show/hide sections
-    document.getElementById('sec-disc').style.display =
-        (f === 'all' || f === 'discontinued') ? '' : 'none';
-    document.getElementById('sec-arch').style.display =
-        (f === 'all' || f === 'archived' || f === 'superseded' || f === 'prototype') ? '' : 'none';
-
-    // Header stats
-    const total = PROJECTS.length;
-    const disc  = PROJECTS.filter(p => p.status === 'discontinued').length;
-    const arch  = PROJECTS.filter(p => p.status !== 'discontinued').length;
-    document.getElementById('stat-total').textContent = total;
-    document.getElementById('stat-disc').textContent  = disc;
-    document.getElementById('stat-arch').textContent  = arch;
-}
-
-// Filter clicks
-document.querySelector('.filters-inner').addEventListener('click', e => {
-    const btn = e.target.closest('.fbtn');
-    if (!btn) return;
-    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    activeFilter = btn.dataset.f;
-    render();
-});
-
-render();
+    function closeMenu() {
+        document.getElementById('mobileNav').classList.remove('open');
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior:'smooth', block:'start' });
+                closeMenu();
+            }
+        });
+    });
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold:0.07, rootMargin:'0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+        obs.observe(el);
+    });
 </script>
 </body>
 </html>
