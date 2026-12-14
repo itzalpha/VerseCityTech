@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VerseCity Technology Child Safety Standards. Our policies and procedures for preventing child sexual abuse and exploitation across our software products, including Predict Naija.">
+    <meta name="robots" content="index, follow">
+    <title>Child Safety Standards | VerseCity Technology</title>
+
+    <style>
+        :root {
+            --primary: #6554d9;
+            --primary-dark: #4837b7;
+            --background: #f7f8fc;
+            --surface: #ffffff;
+            --text: #202334;
+            --muted: #697086;
+            --border: #e7e8ef;
+            --danger: #c33d48;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .topbar {
+            background: #17172b;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #a99cff;
+        }
+
+        .topbar-label {
+            font-size: 12px;
+            color: #c8c8d8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #211b53, #5745c5);
+            color: white;
+            padding: 75px 7% 70px;
+        }
+
+        .hero-inner {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #c8c0ff;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #e0def7;
+            max-width: 700px;
+            font-size: 16px;
+        }
+
+        .hero-meta {
+            margin-top: 27px;
+            font-size: 12px;
+            color: #d0cafa;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: 245px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .sidebar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px 18px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 7px 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .content {
+            min-width: 0;
+        }
+
+        .intro {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .intro strong {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 18px;
+            scroll-margin-top: 25px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            letter-spacing: -0.4px;
+            margin-bottom: 14px;
+        }
+
+        section h3 {
+            font-size: 15px;
+            margin: 20px 0 7px;
+        }
+
+        section p {
+            color: #50566a;
+            margin-bottom: 13px;
+        }
+
+        section ul,
+        section ol {
+            padding-left: 23px;
+            margin: 12px 0 16px;
+            color: #50566a;
+        }
+
+        section li {
+            margin-bottom: 8px;
+        }
+
+        .notice {
+            background: #fff5f5;
+            border: 1px solid #f4d6d8;
+            border-radius: 9px;
+            padding: 17px;
+            margin: 17px 0;
+            color: #73363c;
+        }
+
+        .contact-card {
+            background: #f1efff;
+            border: 1px solid #ded9ff;
+            border-radius: 10px;
+            padding: 21px;
+            margin-top: 15px;
+        }
+
+        .contact-card strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-card p {
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            background: #17172b;
+            color: #d1d1df;
+            text-align: center;
+            padding: 35px 20px;
+            font-size: 12px;
+        }
+
+        .footer strong {
+            color: white;
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                padding: 15px 5%;
+            }
+
+            .topbar-label {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .container {
+                display: block;
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .sidebar {
+                position: static;
+                margin-bottom: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 12px;
+            }
+
+            section {
+                padding: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">VerseCity <span>Technology</span></div>
+    <div class="topbar-label">OFFICIAL CHILD SAFETY POLICY</div>
+</header>
+
+<div class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">Our Safety Commitment</div>
+        <h1>Child Safety Standards</h1>
+        <p>
+            Our commitment to preventing child sexual abuse and exploitation,
+            protecting minors, and maintaining a safe digital environment
+            across VerseCity Technology software products.
+        </p>
+        <div class="hero-meta">
+            Policy owner: VerseCity Technology<br>
+            Effective date: 14 December 2026<br>
+            Last updated: 14 December 2026
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h3>On this page</h3>
+        <a href="#introduction">Introduction</a>
+        <a href="#scope">Scope of application</a>
+        <a href="#zero-tolerance">Zero tolerance policy</a>
+        <a href="#prohibited">Prohibited activities</a>
+        <a href="#reporting">Reporting concerns</a>
+        <a href="#moderation">Moderation and enforcement</a>
+        <a href="#csam">Handling CSAM</a>
+        <a href="#law">Legal compliance</a>
+        <a href="#cooperation">Cooperation with authorities</a>
+        <a href="#contact">Child safety contact</a>
+        <a href="#updates">Policy updates</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="intro">
+            <strong>Our commitment</strong>
+            VerseCity Technology has zero tolerance for child sexual abuse
+            and exploitation (CSAE), including the creation, distribution,
+            possession, promotion, or facilitation of child sexual abuse
+            material (CSAM).
+            We are committed to taking appropriate action against content
+            and behaviour that threatens the safety, dignity, and wellbeing
+            of children.
+        </div>
+
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+
+            <p>
+                VerseCity Technology is a software development company
+                committed to building and maintaining responsible digital
+                products and services.
+            </p>
+
+            <p>
+                We recognise the importance of protecting children from
+                sexual abuse, exploitation, grooming, harassment, and
+                other forms of online harm.
+            </p>
+
+            <p>
+                These Child Safety Standards establish our principles,
+                prohibited activities, reporting procedures, and response
+                commitments for addressing child sexual abuse and
+                exploitation across our software ecosystem.
+            </p>
+
+            <p>
+                We expect all users, contributors, and other individuals
+                interacting with our services to respect these standards.
+            </p>
+        </section>
+
+        <section id="scope">
+            <h2>2. Scope of Application</h2>
+
+            <p>
+                This policy applies to VerseCity Technology and its
+                software products and services, including Predict Naija,
+                where applicable.
+            </p>
+
+            <p>
+                It covers users, user-generated content, communications,
+                interactions, submissions, and other activities taking
+                place through our digital platforms.
+            </p>
+
+            <p>
+                These standards apply regardless of whether an application
+                is specifically designed for children or whether children
+                are its primary intended audience.
+            </p>
+
+            <p>
+                For this policy, a child or minor means an individual
+                under the age of 18.
+            </p>
+        </section>
+
+        <section id="zero-tolerance">
+            <h2>3. Zero Tolerance for CSAE</h2>
+
+            <p>
+                VerseCity Technology strictly prohibits any activity that
+                sexually abuses, exploits, endangers, or facilitates the
+                exploitation of children.
+            </p>
+
+            <p>
+                We do not permit our applications or services to be used
+                to create, upload, share, distribute, request, advertise,
+                promote, or facilitate child sexual abuse material or
+                sexual exploitation involving minors.
+            </p>
+
+            <p>
+                Any credible report or identification of child sexual
+                abuse or exploitation will be treated seriously and
+                assessed for appropriate action.
+            </p>
+        </section>
+
+        <section id="prohibited">
+            <h2>4. Prohibited Content and Activities</h2>
+
+            <p>
+                The following activities are strictly prohibited across
+                our platforms:
+            </p>
+
+            <ul>
+                <li>
+                    Creating, uploading, possessing, requesting, sharing,
+                    or distributing child sexual abuse material (CSAM).
+                </li>
+                <li>
+                    Grooming or attempting to manipulate children for
+                    sexual purposes.
+                </li>
+                <li>
+                    Sexual solicitation, harassment, or exploitation
+                    of minors.
+                </li>
+                <li>
+                    Sextortion, blackmail, threats, or coercion involving
+                    children or their intimate images.
+                </li>
+                <li>
+                    Promoting, facilitating, or arranging the sexual
+                    exploitation or trafficking of children.
+                </li>
+                <li>
+                    Encouraging or directing minors to engage in sexual
+                    activities.
+                </li>
+                <li>
+                    Sharing links, instructions, or other material intended
+                    to facilitate child sexual exploitation.
+                </li>
+                <li>
+                    Attempting to evade our safety measures or moderation
+                    processes to engage in prohibited activities.
+                </li>
+            </ul>
+
+            <p>
+                This list is not exhaustive. Any other conduct that
+                sexually exploits, abuses, or endangers a child is
+                prohibited.
+            </p>
+        </section>
+
+        <section id="reporting">
+            <h2>5. Reporting Child Safety Concerns</h2>
+
+            <p>
+                We encourage users to report suspected child sexual abuse,
+                exploitation, grooming, inappropriate sexual content
+                involving minors, or other serious child safety concerns.
+            </p>
+
+            <h3>In-app reporting</h3>
+
+            <p>
+                Users can report concerning content or behaviour through
+                the reporting mechanism provided within the relevant
+                application.
+            </p>
+
+            <p>
+                Reports should include enough information to help us
+                identify and investigate the concern, such as the
+                relevant content, account, or interaction.
+            </p>
+
+            <h3>Direct reporting</h3>
+
+            <p>
+                Child safety concerns can also be submitted to our
+                designated child safety contact using the contact
+                information provided below.
+            </p>
+
+            <h3>Information to include</h3>
+
+            <ul>
+                <li>The application in which the incident occurred.</li>
+                <li>A description of the suspected violation.</li>
+                <li>The username, account, or relevant content, if known.</li>
+                <li>Any relevant supporting information that can safely be provided.</li>
+            </ul>
+
+            <p>
+                Please do not download, forward, or redistribute suspected
+                child sexual abuse material as evidence. Report its
+                location or identifying information instead.
+            </p>
+
+            <p>
+                Reports will be handled with appropriate confidentiality
+                and assessed according to their seriousness.
+            </p>
+        </section>
+
+        <section id="moderation">
+            <h2>6. Moderation and Enforcement</h2>
+
+            <p>
+                VerseCity Technology will review credible child safety
+                reports and take appropriate action based on the
+                information available, the nature of the incident,
+                and applicable laws.
+            </p>
+
+            <p>Depending on the circumstances, actions may include:</p>
+
+            <ul>
+                <li>Reviewing reported content, accounts, or activities.</li>
+                <li>Removing or restricting access to prohibited content.</li>
+                <li>Suspending or permanently terminating offending accounts.</li>
+                <li>Restricting access to relevant application features.</li>
+                <li>Preserving relevant information where legally appropriate.</li>
+                <li>Escalating serious cases to appropriate authorities.</li>
+            </ul>
+
+            <p>
+                We may take immediate action where necessary to protect
+                children or prevent further harm.
+            </p>
+
+            <p>
+                We may also restrict or terminate accounts that attempt
+                to circumvent enforcement measures or repeatedly violate
+                these standards.
+            </p>
+        </section>
+
+        <section id="csam">
+            <h2>7. Handling Child Sexual Abuse Material (CSAM)</h2>
+
+            <p>
+                VerseCity Technology prohibits the creation, possession,
+                distribution, promotion, or facilitation of child sexual
+                abuse material through its services.
+            </p>
+
+            <p>
+                When suspected CSAM is reported or identified, we will
+                assess the report and take appropriate action in
+                accordance with applicable laws and our safety procedures.
+            </p>
+
+            <p>Our response may include:</p>
+
+            <ul>
+                <li>Restricting access to the suspected material.</li>
+                <li>Removing or disabling access to prohibited content.</li>
+                <li>Suspending or terminating associated accounts.</li>
+                <li>Safeguarding relevant information where legally permitted or required.</li>
+                <li>Reporting suspected criminal activity to appropriate authorities or organisations where required.</li>
+            </ul>
+
+            <p>
+                We will not knowingly allow our services to be used as
+                a platform for distributing or facilitating CSAM.
+            </p>
+        </section>
+
+        <section id="law">
+            <h2>8. Compliance with Applicable Laws</h2>
+
+            <p>
+                VerseCity Technology is committed to complying with
+                applicable child protection, online safety, privacy,
+                and criminal laws in the jurisdictions where its
+                products and services operate.
+            </p>
+
+            <p>
+                We recognise that child sexual abuse and exploitation
+                are serious matters and will take appropriate steps
+                to address violations in accordance with relevant
+                legal obligations.
+            </p>
+
+            <p>
+                Where applicable, our response will take account of
+                legal requirements concerning reporting, information
+                preservation, privacy, and cooperation with relevant
+                authorities.
+            </p>
+        </section>
+
+        <section id="cooperation">
+            <h2>9. Cooperation with Authorities</h2>
+
+            <p>
+                We are committed to cooperating with appropriate
+                law enforcement agencies, child protection organisations,
+                and other relevant authorities in matters involving
+                suspected child sexual abuse and exploitation.
+            </p>
+
+            <p>
+                Where required or legally appropriate, we may provide
+                relevant information and assistance to support
+                investigations and protect affected individuals.
+            </p>
+
+            <p>
+                Such cooperation will be conducted in accordance
+                with applicable laws and appropriate privacy and
+                data protection safeguards.
+            </p>
+        </section>
+
+        <section id="contact">
+            <h2>10. Child Safety Point of Contact</h2>
+
+            <p>
+                VerseCity Technology designates a child safety point
+                of contact responsible for receiving child safety
+                reports and coordinating appropriate responses.
+            </p>
+
+           <div class="contact-card">
+    <strong>Child Safety Contact</strong>
+    <p>VerseCity Technology</p>
+    <p>
+        Email:
+        <a href="mailto:abuhamamah70@gmail.com">
+            abuhamamah70@gmail.com
+        </a>
+    </p>
+    <p>
+        Website:
+        <a href="https://www.versecitytech.city/">
+            www.versecitytech.city
+        </a>
+    </p>
+</div>
+
+            <p>
+                This contact channel is intended for child safety
+                matters, including reports of suspected CSAE,
+                CSAM, grooming, and other serious concerns involving
+                minors.
+            </p>
+        </section>
+
+        <section id="updates">
+            <h2>11. Policy Review and Updates</h2>
+
+            <p>
+                VerseCity Technology may periodically review and update
+                these standards to reflect changes in applicable laws,
+                platform requirements, industry practices, and our
+                software products.
+            </p>
+
+            <p>
+                The latest version of this policy will be published
+                on our official website.
+            </p>
+
+            <p>
+                Continued use of our services is subject to the
+                applicable policies and terms governing each product.
+            </p>
+        </section>
+
+        <div class="notice">
+            <strong>Our commitment to child safety</strong>
+            <p>
+                Protecting children from sexual abuse and exploitation
+                is a shared responsibility. VerseCity Technology
+                remains committed to maintaining responsible digital
+                platforms and taking appropriate action against
+                activities that endanger children.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<footer class="footer">
+    <strong>VerseCity Technology</strong>
+    <p>Building responsible digital products and services.</p>
+    <p>&copy; 2026 VerseCity Technology. All rights reserved.</p>
+    <p>
+        <a href="https://www.versecitytech.city/">
+            Official Website
+        </a>
+    </p>
+</footer>
+
+</body>
+</html>
