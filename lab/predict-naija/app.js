@@ -1,6 +1,6 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{initializeAppCheck,ReCaptchaV3Provider}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
-import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFunctions,httpsCallable}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 import{getFirestore,doc,collection,getDoc,query,orderBy,limit,onSnapshot,getCountFromServer,where,getDocs}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -27,7 +27,7 @@ const S=[["Benue",0,7014422],["Kogi",0,4466800],["Kwara",0,3652200],["Nasarawa",
 const num=n=>Number(n).toLocaleString("en-NG"),ser=n=>"#"+String(n).padStart(8,"0"),pt=d=>(Math.round(d*10)/10).toFixed(1);
 const cleanLink=r=>{const t=r.trim();if(!t||/\s/.test(t))return null;const u=/^https?:\/\//i.test(t)?t:"https://"+t,h=u.split("://")[1];return h.length>=4&&h.includes(".")&&!h.startsWith(".")&&!h.endsWith(".")?u:null};
 
-let mineE=null,want=false,tab="home",user=null,prof=undefined,pred=null,picks={},winner=null,step=0,authMode="up",unsub=[],flash="";
+let mineE=null,want=sessionStorage.getItem("pn_want")==="1",tab="home",user=null,prof=undefined,pred=null,picks={},winner=null,step=0,authMode="up",unsub=[],flash="";
 const dk=()=>"pn_draft_"+(user?.uid||"x");
 const save=()=>localStorage.setItem(dk(),JSON.stringify({winner,picks}));
 const A={};
@@ -43,7 +43,7 @@ onAuthStateChanged(auth,async u=>{user=u;prof=undefined;mineE=null;picks={};winn
  if(u){try{const d=await getDoc(doc(db,P,"Users","Profiles",u.uid));prof=d.exists()?d.data():null}catch(e){prof=null}
   try{const e=await getDoc(doc(db,P,"Entries",PID,u.uid));if(e.exists()){mineE=e.data();winner=mineE.winnerId;picks=mineE.states||{}}}catch(_){}
   const dr=JSON.parse(localStorage.getItem(dk())||"null");if(dr){winner=dr.winner;picks=dr.picks||{}}}
- step=u&&want?(prof?0:-2):-1;draw()});
+ step=u&&want?(prof?0:-2):-1;if(u)sessionStorage.removeItem("pn_want");draw()});
 
 /* ---------- shell ---------- */
 const TABS=[["home","Home"],["predict","Predict"],["wall","Wall"],["board","Leaderboard"],["sponsors","Sponsors"],["me","Profile"]];
@@ -57,7 +57,21 @@ document.body.onclick=e=>{if(e.target.closest("a[href]"))return;const b=e.target
 A.tab=d=>{tab=d.k;flash="";if(tab=="predict"&&step!=0)step=-1;draw();scrollTo(0,0)};A.out=()=>{want=false;signOut(auth)};
 A.hub=()=>{step=-1;draw()};A.start=()=>{want=true;step=!user||prof===null?-2:0;draw();scrollTo(0,0)};A.signin=()=>{tab="predict";A.start()};
 A.soon=()=>{$("dlg").innerHTML=`<h3>Coming soon</h3><p>Sports, economy and more are being built. They will be in the Predict Nigeria app.</p><button class="btn" data-a="close">OK</button>`;$("dlg").showModal()};
-A.google=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(x){$("er").textContent=err(x)}};
+const GERR={"auth/operation-not-allowed":"Google sign-in is switched off. Firebase console > Authentication > Sign-in method > enable Google.",
+ "auth/unauthorized-domain":"This website address is not authorised. Firebase console > Authentication > Settings > Authorized domains > add: "+location.hostname,
+ "auth/invalid-api-key":"The apiKey in app.js is wrong.","auth/api-key-not-valid.-please-pass-a-valid-api-key.":"The apiKey in app.js is wrong.",
+ "auth/network-request-failed":"No connection. Check your internet and try again.","auth/too-many-requests":"Too many attempts. Wait a few minutes and try again.",
+ "auth/web-storage-unsupported":"Your browser is blocking the storage sign-in needs. Open this page in Chrome or Safari (not inside another app) and allow cookies.",
+ "auth/operation-not-supported-in-this-environment":"This browser can't run Google sign-in here. Open the page in Chrome or Safari.",
+ "auth/internal-error":"Google sign-in could not start. Check: Google is enabled in Firebase, your domain is authorised, and the API key allows the Identity Toolkit API."};
+const gerr=x=>{const c=x&&x.code||"";if(/referer/i.test(c))return"The API key is restricted and does not allow this website. Google Cloud > APIs & Services > Credentials > the web key > add "+location.origin+"/* (code: "+c+")";
+ return(GERR[c]||err(x))+(c?" ["+c+"]":"")};
+A.google=async()=>{const er=$("er");if(er)er.textContent="";sessionStorage.setItem("pn_want","1");const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});
+ try{await signInWithPopup(auth,prov)}catch(x){
+  if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(x.code)){try{return await signInWithRedirect(auth,prov)}catch(y){x=y}}
+  if(x.code==="auth/popup-closed-by-user"||x.code==="auth/cancelled-popup-request")return;
+  sessionStorage.removeItem("pn_want");flash=gerr(x);if($("er"))$("er").textContent=flash}};
+getRedirectResult(auth).catch(x=>{sessionStorage.removeItem("pn_want");flash=gerr(x);tab="predict";step=-2;want=true;draw()});
 const appBanner=`<div class="app">Want to predict <b>sports, the economy and more</b>? Those predictions are in the <b>Predict Nigeria app</b>. ${CFG.play?`<a href="${esc(CFG.play)}" target="_blank" rel="noopener">Get the app</a>`:"Coming soon on Google Play."}</div>`;
 const status=()=>pred?`<span class="tag">${pred.published?"Results are in":ended()?"Predictions closed":"Closes "+new Date(pred.lockAt).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</span>`:"";
 
@@ -66,10 +80,8 @@ function hub(){return appBanner+`<div class="card"><span class="tag">ELECTION ·
 function hubStats(){const mn=C.filter(c=>c[3]);statsDoc().then(d=>{if(!d)throw 0;const t=Math.max(0,d.total||0),n=d.byWinner?mn.map(c=>Math.max(0,d.byWinner[c[0]]||0)):null,bar=(l,x)=>`<div style="margin-top:10px;display:flex;justify-content:space-between"><span>${l}</span><b>${t?Math.floor(x*100/t):0}%  (${x})</b></div><div style="height:8px;border-radius:4px;background:var(--ol)"><div style="height:8px;border-radius:4px;background:var(--g);width:${t?x*100/t:0}%"></div></div>`;if($("st"))$("st").innerHTML=!t?"No picks on the wall yet. Be the first.":n?mn.map((c,i)=>bar(c[1],n[i])).join("")+bar("Other candidates",t-n.reduce((a,b)=>a+b,0)):`${num(t)} predictions made. The breakdown appears once the admin runs "Rebuild search keys".`}).catch(()=>{if($("st"))$("st").textContent="Couldn't load."})}
 function vPredict(){const m=$("m");
  if(step==-1){m.innerHTML=hub();return hubStats()}
- if(!user)return m.innerHTML=appBanner+`<div class="card"><h2>${authMode=="up"?"Create your account":"Sign in"}</h2><p class="mu">Sign ${authMode=="up"?"up":"in"} with your email or Google to predict. Browsing the Wall needs no account.</p>
- <label>Email</label><input id="em" type="email" autocomplete="email"><label>Password (6+ characters)</label><input id="pw" type="password" autocomplete="${authMode=="up"?"new-password":"current-password"}">
- <div class="err" id="er">${esc(flash)}</div><button class="btn" data-a="auth">${authMode=="up"?"Create account":"Sign in"}</button>
- <button class="btn alt" data-a="google">Continue with Google</button><button class="btn alt" data-a="mode">${authMode=="up"?"I already have an account":"New here? Create an account"}</button><button class="btn alt" data-a="hub">Back</button>${authMode=="in"?'<button class="btn alt" data-a="reset">Forgot password?</button>':""}</div>`;
+ if(!user)return m.innerHTML=appBanner+`<div class="card"><h2>Sign in to predict</h2><p class="mu">Sign in with your Google account. There is no password to remember. Browsing the Wall needs no account.</p>
+ <div class="err" id="er">${esc(flash)}</div><button class="btn" data-a="google">Continue with Google</button><button class="btn alt" data-a="hub">Back</button></div>`;
  if(prof===undefined)return m.innerHTML="Loading…";
  if(!prof)return vProfile();
  if(!prof.socialLink)return m.innerHTML=appBanner+`<div class="card"><h2>Finish your profile in the app</h2><p>Your profile is missing your social media link. Open the Predict Nigeria app, complete your profile, then come back.</p></div>`;
@@ -85,12 +97,8 @@ function vPredict(){const m=$("m");
   Z.forEach((z,zi)=>{h+=`<div class="zone">${z}</div>`+S.filter(s=>s.z==zi).map(s=>{const k=picks[s.s],r=k&&rank(k);return`<div class="row" data-a="edit" data-s="${s.s}"><div><b>${s.n}</b><div class="mu">Population ${num(s.p)}</div></div><div style="text-align:right;color:${k?"var(--g)":"var(--mu)"};font-weight:700">${k?cp(r[0][0])+" "+pt(r[0][1])+"%":"Tap to predict"}</div></div>`}).join("")});
   h+=`<div class="err" id="er"></div><button class="btn" data-a="review">Submit my prediction</button><button class="btn alt" data-a="back">Back to winner</button>`}
  m.innerHTML=h}
-A.mode=()=>{authMode=authMode=="up"?"in":"up";flash="";draw()};
 A.win=d=>{winner=d.id;save();draw()};A.back=()=>{step=0;draw()};
 A.next=()=>{if(!winner){flash="Pick the overall winner first.";return draw()}flash="";step=1;draw();scrollTo(0,0)};
-A.auth=async()=>{try{const e=$("em").value.trim(),p=$("pw").value;if(!e||p.length<6)throw Error("Enter your email and a password of 6 or more characters.");
- authMode=="up"?await createUserWithEmailAndPassword(auth,e,p):await signInWithEmailAndPassword(auth,e,p);flash=""}catch(x){$("er").textContent=err(x)}};
-A.reset=async()=>{try{const e=$("em").value.trim();if(!e)throw Error("Type your email first.");await sendPasswordResetEmail(auth,e);$("er").textContent="Password reset email sent."}catch(x){$("er").textContent=err(x)}};
 
 /* ---------- profile ---------- */
 function vProfile(){$("m").innerHTML=appBanner+`<div class="card"><h2>Finish your profile</h2><p class="mu">Your alias, state of origin and prediction appear publicly on the Prediction Wall. Your email and phone are never shown.</p>
@@ -163,7 +171,7 @@ async function vSponsors(){const lk=u=>/^https?:\/\//.test(u||"")?esc(u):"",btn=
  try{const L=(await getDocs(query(collection(db,P,"Sponsors",PID),where("active","==",true)))).docs.map(d=>d.data()).sort((a,b)=>(a.order||0)-(b.order||0)),isC=x=>(x.type||(x.amountNaira>0?"cash":"product"))=="cash",cash=L.filter(isC),prod=L.filter(x=>!isC(x));
   const card=x=>`<div class="card"><div style="display:flex;gap:10px"><div style="width:48px;height:48px;border-radius:50%;background:${isC(x)?"var(--g)":"var(--pu)"};color:#fff;display:grid;place-items:center;font:800 1.3rem system-ui">${esc((x.name||"?")[0].toUpperCase())}</div><div style="flex:1"><span class="tag">${isC(x)?"CASH":"PRODUCT"}</span><div><b>${esc(x.name)}</b></div><div>${esc(x.about||"")}</div>${x.prize?`<b>${isC(x)?"For":"Gives"}: ${esc(x.prize)}</b>`:""}</div>${isC(x)&&x.amountNaira?`<b style="color:var(--g)">₦${num(x.amountNaira)}</b>`:""}</div>${lk(x.socialLink)?`<a href="${lk(x.socialLink)}" target="_blank" rel="noopener nofollow">Social page</a> `:""}${lk(x.companyLink)?`<a href="${lk(x.companyLink)}" target="_blank" rel="noopener nofollow">About the company</a>`:""}</div>`;
   $("sp").innerHTML=L.length?`<div class="card" style="display:flex;gap:16px"><div><div class="mu">Total cash sponsored</div><div class="big" style="font-size:1.6rem">₦${num(cash.reduce((a,x)=>a+(x.amountNaira||0),0))}</div><div class="mu">from ${cash.length} sponsor${cash.length==1?"":"s"}</div></div><div><div class="mu">Product sponsors</div><div class="big" style="font-size:1.6rem;color:var(--pu)">${prod.length}</div></div></div>`+(cash.length?`<div class="zone">Cash sponsors</div>${cash.map(card).join("")}`:"")+(prod.length?`<div class="zone">Product sponsors</div>${prod.map(card).join("")}`:""):`<div class="card">No sponsors yet. Be the first name here.</div>`}catch(e){$("sp").innerHTML=`<div class="card err">Couldn't load the sponsors.</div>`}}
-function vMe(){if(!user)return $("m").innerHTML=`<div class="card"><h2>Your profile</h2><p>You are not signed in.</p><button class="btn" data-a="signin">Sign in / Create account</button></div>`;
+function vMe(){if(!user)return $("m").innerHTML=`<div class="card"><h2>Your profile</h2><p>You are not signed in.</p><button class="btn" data-a="signin">Sign in with Google</button></div>`;
  if(!prof)return $("m").innerHTML=`<div class="card"><h2>Your profile</h2><p>Signed in as ${esc(user.email)}. Your profile is not complete.</p><button class="btn" data-a="signin">Complete my profile</button><button class="btn alt" data-a="out">Sign out</button></div>`;
  const f=prof.nationality=="foreign";$("m").innerHTML=`<div class="card"><h2>${esc(prof.alias)}</h2><div class="mu">${esc(user.email)}${prof.originState?" · "+esc(prof.originState):""}${f?" · Foreign · "+esc(prof.country):""}</div></div>
  <div class="card"><b>Your details</b><label>Nigerian or foreign?</label><select id="nat" data-ch="nat"><option value="nigerian" ${f?"":"selected"}>Nigerian</option><option value="foreign" ${f?"selected":""}>Foreign</option></select>
@@ -181,7 +189,7 @@ A.savedet=async()=>{const v=id=>$(id).value.trim(),nat=v("nat"),st=v("so"),co=v(
 /* ---------- leaderboard / rules ---------- */
 function vBoard(){$("m").innerHTML=appBanner+`<h2>Leaderboard</h2><p class="mu">The top 50. It opens after the official result is declared and scored.</p><div id="lb"></div>`;
  unsub.push(onSnapshot(query(collection(db,P,"Leaderboard",PID),orderBy("rankKey","desc"),limit(50)),s=>{$("lb").innerHTML=pred?.published&&s.docs.length?s.docs.map((d,i)=>{const r=d.data();return`<div class="row" style="cursor:default"><div><b>${i+1}. ${esc(r.alias)}</b><div class="mu">${r.serial?ser(r.serial)+" · ":""}${esc(r.originState)} · ${r.statesCorrect} states right</div></div><b style="color:var(--g)">${r.points} pts</b></div>`}).join(""):`<div class="card">The leaderboard opens after the official result is declared and scored.</div>`},()=>{$("lb").innerHTML=`<div class="card err">Couldn't load the leaderboard.</div>`}))}
-function vRules(){$("m").innerHTML=appBanner+[["How it works","Sign up with your email or Google, pick the overall winner, then call every state and the FCT. A call is never just a name: you also say by how much. After INEC declares the result, the app scores you. It is free to play and prizes come from sponsors."],
+function vRules(){$("m").innerHTML=appBanner+[["How it works","Sign in with your Google account, pick the overall winner, then call every state and the FCT. A call is never just a name: you also say by how much. After INEC declares the result, the app scores you. It is free to play and prizes come from sponsors."],
  ["Points (maximum 10,000)","1,000 for the right overall winner, plus up to 1,600 for how close your national margin is. For every state: 60 for the right winner, up to 100 for how close your number of people is, and up to 40 for how close your lead is. Closeness counts only when you picked the state's winner. Ties go to the earlier submission."],
  ["What is public","Your prediction number, alias, state of origin and prediction. Your social media link is shown only if you say yes when you submit. Email and phone are never shown."],
  ["One account per person","Anyone predicting with more than one account can lose the sponsors' reward, even if they win. Phone numbers and social links can be used by one account only."],
