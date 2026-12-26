@@ -14,7 +14,7 @@ const CFG={firebase:{apiKey:"AIzaSyB8nYJhbGdiV0meg0VcqUE6WivLFYy1SBE",authDomain
 
 const P="PredictNaijaLife",PID="ng-presidential-2027",$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const REGION="us-central1";   // must match REGION in functions/index.js
+const REGION="europe-west4";   // must match REGION in functions/index.js
 const app=initializeApp(CFG.firebase);
 if(CFG.appCheckKey)initializeAppCheck(app,{provider:new ReCaptchaV3Provider(CFG.appCheckKey),isTokenAutoRefreshEnabled:true});
 const auth=getAuth(app),db=getFirestore(app),fns=getFunctions(app,REGION),call=(n,d)=>httpsCallable(fns,n)(d||{}).then(r=>r.data);
