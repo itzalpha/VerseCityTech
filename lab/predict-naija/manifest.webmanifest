@@ -1,0 +1,19 @@
+{
+  "id": "./index.html",
+  "name": "Predict Nigeria",
+  "short_name": "Predict Naija",
+  "description": "Predict the winner of Nigeria's 2027 presidential election, call every state, and see your prediction on the wall.",
+  "lang": "en-NG",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8f5",
+  "theme_color": "#064d32",
+  "categories": ["entertainment", "news", "social"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

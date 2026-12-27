@@ -21,3 +21,5 @@ input[type=checkbox],input[type=radio]{width:auto}
 .err{color:var(--warn);font-weight:600;margin-top:8px}.ok{color:var(--g)}pre{white-space:pre-wrap;font:.8rem/1.5 system-ui;background:var(--bg);border-radius:10px;padding:10px;margin:8px 0 0}
 dialog{border:0;border-radius:16px;padding:16px;width:min(92vw,460px);background:var(--w);color:var(--ink)}dialog::backdrop{background:#0008}
 footer{text-align:center;color:var(--mu);font-size:.8rem;padding:20px}footer a{color:var(--g)}
+.inst{display:flex;align-items:center;gap:10px;background:var(--w);border-bottom:1px solid var(--ol);padding:8px 14px;font-size:.85rem;color:var(--mu)}.inst .btn{margin:0;width:auto;padding:8px 14px;font-size:.85rem}
+main h1{font-size:1.2rem;margin:.2em 0}

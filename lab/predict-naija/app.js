@@ -8,7 +8,8 @@ import{getFirestore,doc,collection,getDoc,query,orderBy,limit,onSnapshot,getCoun
 const CFG={firebase:{apiKey:"AIzaSyB8nYJhbGdiV0meg0VcqUE6WivLFYy1SBE",authDomain:"versecity-general-tech-sector.firebaseapp.com",projectId:"versecity-general-tech-sector",appId:"1:144208647664:web:e8609c5e3de8facf16f935"},
  appCheckKey:"",                             // reCAPTCHA v3 site key for App Check (add after the app works, see SECURITY.md)
  play:"",                                   // your Play Store link
- email:"predictNigeria2027@outlook.com",whatsapp:"2349061836101",
+ bank:{name:"",account:"",number:""},      // your account for the WhatsApp/transfer option (leave number empty to hide it)
+ email:"versecityadmin@gmail.com",whatsapp:"2349046865170",
  lockAt:1799971200000};                     // fallback closing time (same as the app)
 /* ========================================================================================= */
 
@@ -27,7 +28,8 @@ const S=[["Benue",0,7014422],["Kogi",0,4466800],["Kwara",0,3652200],["Nasarawa",
 const num=n=>Number(n).toLocaleString("en-NG"),ser=n=>"#"+String(n).padStart(8,"0"),pt=d=>(Math.round(d*10)/10).toFixed(1);
 const cleanLink=r=>{const t=r.trim();if(!t||/\s/.test(t))return null;const u=/^https?:\/\//i.test(t)?t:"https://"+t,h=u.split("://")[1];return h.length>=4&&h.includes(".")&&!h.startsWith(".")&&!h.endsWith(".")?u:null};
 
-let mineE=null,want=sessionStorage.getItem("pn_want")==="1",tab="home",user=null,prof=undefined,pred=null,picks={},winner=null,step=0,authMode="up",unsub=[],flash="";
+let payMsg="",payRef=(()=>{const q=new URLSearchParams(location.search);return q.get("reference")||q.get("trxref")||""})(),mineE=null,want=sessionStorage.getItem("pn_want")==="1",tab="home",user=null,prof=undefined,pred=null,picks={},winner=null,step=0,authMode="up",unsub=[],flash="";
+if(payRef){tab="sponsors";history.replaceState(null,"",location.pathname)}   // back from Paystack
 const dk=()=>"pn_draft_"+(user?.uid||"x");
 const save=()=>localStorage.setItem(dk(),JSON.stringify({winner,picks}));
 const A={};
@@ -43,7 +45,10 @@ onAuthStateChanged(auth,async u=>{user=u;prof=undefined;mineE=null;picks={};winn
  if(u){try{const d=await getDoc(doc(db,P,"Users","Profiles",u.uid));prof=d.exists()?d.data():null}catch(e){prof=null}
   try{const e=await getDoc(doc(db,P,"Entries",PID,u.uid));if(e.exists()){mineE=e.data();winner=mineE.winnerId;picks=mineE.states||{}}}catch(_){}
   const dr=JSON.parse(localStorage.getItem(dk())||"null");if(dr){winner=dr.winner;picks=dr.picks||{}}}
- step=u&&want?(prof?0:-2):-1;if(u)sessionStorage.removeItem("pn_want");draw()});
+ step=u&&want?(prof?0:-2):-1;if(u)sessionStorage.removeItem("pn_want");draw();
+ if(payRef){const r=payRef;payRef=null;
+  if(!u){payMsg="We're confirming your payment. Sign in with Google to see the result. Your sponsorship is recorded automatically once Paystack confirms it.";draw()}
+  else{payMsg="Confirming your payment…";draw();call("verifySponsorship",{reference:r}).then(x=>{payMsg=x.status==="paid"?`Thank you, ${x.name}! Your ₦${num(x.amountNaira)} sponsorship was received. ${x.active?"It is showing below.":"It will appear on this page once we have reviewed it."}`:`Your payment is not complete yet (${x.status}). If you were charged it updates by itself. Questions? WhatsApp us with this reference: ${r}`;draw()}).catch(e=>{payMsg=err(e)+" Reference: "+r;draw()})}}});
 
 /* ---------- shell ---------- */
 const TABS=[["home","Home"],["predict","Predict"],["wall","Wall"],["board","Leaderboard"],["sponsors","Sponsors"],["me","Profile"]];
@@ -167,7 +172,14 @@ function vHome(){const t=[["Elections","🗳️","tab"],["Sports","⚽","soon"],
  <h2>Upcoming Predictions</h2><div class="card"><b>AFCON 2027</b><div class="mu">Pick the winner, runner-up and top scorer. Coming soon in the Predict Nigeria app.</div></div>`;
  statsDoc().then(d=>{if($("ht")&&d)$("ht").textContent=num(Math.max(0,d.total||0))+" predictions made"})}
 async function vSponsors(){const lk=u=>/^https?:\/\//.test(u||"")?esc(u):"",btn="display:block;text-align:center;text-decoration:none";
- $("m").innerHTML=`<div class="card"><h2>Sponsor a prize</h2><p class="mu">Predict Nigeria is free to enter. Prizes come from sponsors, as cash or as products. Back a prize and put your name in front of everyone following the election.</p><a class="btn" style="${btn}" href="mailto:${CFG.email}?subject=Sponsorship%20enquiry%3A%20Predict%20Nigeria">Email us</a><a class="btn alt" style="${btn}" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=Hello%2C%20I%20would%20like%20to%20sponsor%20a%20prize%20on%20Predict%20Nigeria.">WhatsApp</a></div><div id="sp">Loading…</div>`;
+ const bank=CFG.bank&&CFG.bank.number?`<div class="card" style="margin:8px 0;background:var(--bg)"><div class="mu">Bank</div><b>${esc(CFG.bank.name)}</b><div>${esc(CFG.bank.account)}</div><div style="font:800 1.4rem system-ui">${esc(CFG.bank.number)}</div></div>`:"";
+ const pay=user?`<label>Sponsor name *</label><input id="sn" maxlength="60" placeholder="Your name or company"><label>What is the sponsorship about? *</label><input id="sa" maxlength="200"><label>What is the cash for? (optional, e.g. 1st place)</label><input id="sz" maxlength="80">
+  <label>Amount in naira * (minimum ₦1,000)</label><input id="sm" type="number" min="1000" step="500" inputmode="numeric" placeholder="e.g. 50000"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[5000,10000,50000,100000].map(n=>`<button class="tag" data-a="amt" data-n="${n}" style="border:0;cursor:pointer">₦${num(n)}</button>`).join("")}</div>
+  <label>Link to your social media page (optional)</label><input id="ss"><label>Link about your company (optional)</label><input id="sc"><div class="err" id="er"></div><button class="btn" data-a="pay">Pay with Paystack</button><p class="mu">You will be taken to Paystack's secure page. We never see your card details.</p>`
+  :`<p>Sign in with Google to pay online.</p><div class="err" id="er"></div><button class="btn" data-a="google">Continue with Google</button>`;
+ $("m").innerHTML=(payMsg?`<div class="card ok"><b>${esc(payMsg)}</b></div>`:"")+`<div class="card"><h2>Sponsor a prize</h2><p class="mu">Predict Nigeria is free to enter. Prizes come from sponsors, as cash or as products. Choose how you want to back a prize.</p></div>
+ <div class="card"><b>Option 1 · Pay online with Paystack</b><p class="mu">Card, bank transfer or USSD. Your sponsorship is recorded as soon as the payment succeeds, then appears on this page after a quick review.</p>${pay}</div>
+ <div class="card"><b>Option 2 · Pay by bank transfer through WhatsApp</b><p class="mu">Message us and we send you our account details${CFG.bank&&CFG.bank.number?" (also below)":""}. Then send us your proof of payment. Giving products instead of cash? Use this option too.</p>${bank}<a class="btn alt" style="${btn}" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=Hello%2C%20I%20would%20like%20to%20sponsor%20a%20prize%20on%20Predict%20Nigeria.">WhatsApp us</a><a class="btn alt" style="${btn}" href="mailto:${CFG.email}?subject=Sponsorship%20enquiry%3A%20Predict%20Nigeria">Email us</a></div><div id="sp">Loading…</div>`;
  try{const L=(await getDocs(query(collection(db,P,"Sponsors",PID),where("active","==",true)))).docs.map(d=>d.data()).sort((a,b)=>(a.order||0)-(b.order||0)),isC=x=>(x.type||(x.amountNaira>0?"cash":"product"))=="cash",cash=L.filter(isC),prod=L.filter(x=>!isC(x));
   const card=x=>`<div class="card"><div style="display:flex;gap:10px"><div style="width:48px;height:48px;border-radius:50%;background:${isC(x)?"var(--g)":"var(--pu)"};color:#fff;display:grid;place-items:center;font:800 1.3rem system-ui">${esc((x.name||"?")[0].toUpperCase())}</div><div style="flex:1"><span class="tag">${isC(x)?"CASH":"PRODUCT"}</span><div><b>${esc(x.name)}</b></div><div>${esc(x.about||"")}</div>${x.prize?`<b>${isC(x)?"For":"Gives"}: ${esc(x.prize)}</b>`:""}</div>${isC(x)&&x.amountNaira?`<b style="color:var(--g)">₦${num(x.amountNaira)}</b>`:""}</div>${lk(x.socialLink)?`<a href="${lk(x.socialLink)}" target="_blank" rel="noopener nofollow">Social page</a> `:""}${lk(x.companyLink)?`<a href="${lk(x.companyLink)}" target="_blank" rel="noopener nofollow">About the company</a>`:""}</div>`;
   $("sp").innerHTML=L.length?`<div class="card" style="display:flex;gap:16px"><div><div class="mu">Total cash sponsored</div><div class="big" style="font-size:1.6rem">₦${num(cash.reduce((a,x)=>a+(x.amountNaira||0),0))}</div><div class="mu">from ${cash.length} sponsor${cash.length==1?"":"s"}</div></div><div><div class="mu">Product sponsors</div><div class="big" style="font-size:1.6rem;color:var(--pu)">${prod.length}</div></div></div>`+(cash.length?`<div class="zone">Cash sponsors</div>${cash.map(card).join("")}`:"")+(prod.length?`<div class="zone">Product sponsors</div>${prod.map(card).join("")}`:""):`<div class="card">No sponsors yet. Be the first name here.</div>`}catch(e){$("sp").innerHTML=`<div class="card err">Couldn't load the sponsors.</div>`}}
@@ -180,6 +192,12 @@ function vMe(){if(!user)return $("m").innerHTML=`<div class="card"><h2>Your prof
  <p class="mu">Whether your link shows on the Wall is asked each time you submit.</p><div class="err" id="er"></div><button class="btn" data-a="savedet">Save my details</button></div>
  <div class="card"><b>Prediction history</b><p>${mineE?`${ser(mineE.serial)} · you picked ${esc(cn(mineE.winnerId))}`:"No prediction yet."}</p><button class="btn alt" data-a="tab" data-k="predict">View prediction</button></div>
  <a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="https://www.versecitytech.city/privacy/privacy-naijalife.html" target="_blank" rel="noopener">Privacy Policy</a><button class="btn alt" data-a="out">Sign out</button>`}
+A.amt=d=>{$("sm").value=d.n};
+A.pay=async(d,b)=>{const er=$("er"),v=id=>$(id).value.trim(),amt=Math.floor(Number(v("sm")));er.textContent="";
+ if(v("sn").length<2)return er.textContent="Enter the sponsor name.";if(v("sa").length<3)return er.textContent="Say what the sponsorship is about.";if(!(amt>=1000))return er.textContent="The minimum is ₦1,000.";
+ b.disabled=true;b.textContent="Opening Paystack…";
+ try{const r=await call("startSponsorship",{name:v("sn"),about:v("sa"),prize:v("sz"),amountNaira:amt,socialLink:v("ss"),companyLink:v("sc")});location.href=r.authorizationUrl}
+ catch(x){er.textContent=err(x);b.disabled=false;b.textContent="Pay with Paystack"}};
 A.savedet=async()=>{const v=id=>$(id).value.trim(),nat=v("nat"),st=v("so"),co=v("co"),bi=v("bi"),link=cleanLink(v("sl")),bad=m=>{$("er").textContent=m};
  if(nat=="nigerian"&&!st)return bad("Choose your state of origin.");if(nat=="foreign"&&(co.length<2||/^nigeria$/i.test(co)))return bad("Type the country you are from.");
  if(bi.length<2)return bad("Tell us where you are based now.");if(!link)return bad("Paste the link to your social media page.");
@@ -196,3 +214,12 @@ function vRules(){$("m").innerHTML=appBanner+[["How it works","Sign in with your
  ["Who wins the real election","The candidate with the most votes who also has 25% of the votes cast in at least 24 of the 36 states (the FCT is not counted for the 25% test). Otherwise a run-off follows."],
  ["Other predictions","Sports, the economy and more are in the Predict Nigeria app. Sponsors and prize details are in the app too."]].map(([t,b])=>`<div class="card"><b style="color:var(--g)">${t}</b><p>${b}</p></div>`).join("")}
 draw();
+
+/* ---------- installable web app (PWA) ---------- */
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+{const box=$("instBox"),txt=$("instTxt"),btn=$("instBtn"),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;let ev=null;
+ if(!standalone){
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;txt.textContent="Install Predict Nigeria on your phone for quick access.";btn.hidden=false;box.hidden=false});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){txt.textContent="To install: tap the Share button, then \"Add to Home Screen\".";box.hidden=false}
+  btn.addEventListener("click",async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;box.hidden=true});
+  addEventListener("appinstalled",()=>{box.hidden=true})}}
