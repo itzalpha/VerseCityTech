@@ -1,0 +1,13 @@
+/* Article-specific styling: Cashback Marketing in Nigeria: Meaning, Benefits, Strategies and Examples */
+.article-cover img { object-position: center; }
+.article-content ol { padding-left: 25px; margin: 0 0 22px; }
+.article-content .table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 20px 0 25px; background: white; }
+.article-content .table-scroll:focus-visible { outline: 3px solid #f3ad40; outline-offset: 3px; }
+.article-content .article-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+.article-content .article-table th { background: #eaf1ff; color: var(--navy); text-align: left; font-weight: 700; }
+.article-content .article-table td, .article-content .article-table th { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+.article-content .article-table tbody tr:last-child td { border-bottom: 0; }
+.article-content .article-table tbody tr:nth-child(even) { background: #f8faff; }
+@media (min-width: 651px) { .toc { max-height: calc(100vh - 40px); overflow-y: auto; } }
+@media (max-width: 650px) { .article-content .article-table { font-size: 13px; } .article-content .article-table td, .article-content .article-table th { padding: 10px; } }
+.article-content .article-table .numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }

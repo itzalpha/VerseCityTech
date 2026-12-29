@@ -1,0 +1,10 @@
+<!-- Paste this directly inside <div id="posts"> in index.html. Replace all placeholders. -->
+<a class="post-card" href="html/REPLACE-SLUG.html" data-category="REPLACE CATEGORY" data-search="REPLACE KEYWORDS">
+  <img src="assets/REPLACE-SLUG/cover.webp" alt="REPLACE ACCURATE ALT TEXT" width="1440" height="810" loading="lazy" decoding="async">
+  <div class="post-card-body">
+    <span class="sector-tag">REPLACE CATEGORY</span>
+    <h2>REPLACE TITLE</h2>
+    <p>REPLACE UNIQUE DESCRIPTION</p>
+    <span class="post-meta">REPLACE READ TIME min read <b aria-hidden="true">→</b></span>
+  </div>
+</a>
